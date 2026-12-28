@@ -79,6 +79,8 @@ För att köra mot en riktig databas fyller du i resten av `.env` och kör `node
 
 Serverns tester körs med `npm test`.
 
+Dependabot föreslår nya versioner av biblioteken varje måndag. Ingenting ändras förrän någon godkänner förslaget. Webbsidans stora versionshopp görs för hand, se ärende #2 till #5.
+
 ## Drift
 
 `docker build --tag scoutstuga .` bygger en containeravbildning med allt. Den lyssnar på port 8080, körs utan root-rättigheter och sparar ingenting på disk.

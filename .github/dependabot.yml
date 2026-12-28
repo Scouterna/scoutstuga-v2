@@ -1,0 +1,38 @@
+# Suggests library updates as pull requests every Monday. Nothing changes until someone merges one.
+# New versions have to be a week old first, because hacked packages are usually found within days.
+version: 2
+updates:
+  # The website. Its major versions are moved by hand, see issues #2-#5.
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Europe/Stockholm }
+    cooldown: { default-days: 7 }
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      website:
+        patterns: ["*"]
+
+  # The server. Small updates come together, and each major version on its own.
+  - package-ecosystem: npm
+    directory: /server
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Europe/Stockholm }
+    cooldown: { default-days: 7 }
+    ignore:
+      # Follows the oldest Node.js version in package.json.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
+    groups:
+      server:
+        patterns: ["*"]
+        update-types: [minor, patch]
+
+  # The steps in .github/workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly, day: monday, time: "06:00", timezone: Europe/Stockholm }
+    cooldown: { default-days: 7 }
+    groups:
+      workflows:
+        patterns: ["*"]
