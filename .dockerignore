@@ -1,0 +1,9 @@
+.git
+.github
+.env*
+node_modules
+build
+k8s
+server/node_modules
+server/test
+server/dev
