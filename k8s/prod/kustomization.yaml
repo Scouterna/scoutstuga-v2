@@ -1,0 +1,29 @@
+# The live site. To release a version, set newTag to its tag (sha-<commit>) and commit.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: proj-scoutstuga-prod
+resources:
+  - ../base
+  - old-address.yaml
+images:
+  - name: ghcr.io/scouterna/scoutstuga-v2
+    newTag: sha-0000000                     # not released yet
+configMapGenerator:
+  - name: scoutstuga
+    literals:
+      - PUBLIC_URL=https://scoutstuga.se
+      - SCOUTID_ISSUER=https://id.scouterna.se/realms/scoutid
+      - SCOUTID_CLIENT_ID=scoutstuga
+      - COSMOS_ENDPOINT=https://scoutstuga-database.documents.azure.com:443/
+      - STORAGE_ACCOUNT=scoutstuga
+patches:
+  - target:
+      kind: Ingress
+      name: scoutstuga
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: scoutstuga.se
+      - op: replace
+        path: /spec/tls/0/hosts/0
+        value: scoutstuga.se
