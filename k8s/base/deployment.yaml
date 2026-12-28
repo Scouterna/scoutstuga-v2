@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: scoutstuga
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  strategy:
+    # The new version has to be ready before the old one stops
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    spec:
+      automountServiceAccountToken: false   # the app never talks to Kubernetes
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: scoutstuga
+          image: ghcr.io/scouterna/scoutstuga-v2
+          ports:
+            - name: http
+              containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: scoutstuga
+            - secretRef:
+                name: scoutstuga            # see ../README.md
+          readinessProbe:
+            httpGet:
+              path: /readyz                 # also checks the database
+              port: http
+            periodSeconds: 15
+            timeoutSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+            timeoutSeconds: 3
+          resources:
+            requests:
+              cpu: 20m
+              memory: 128Mi
+            limits:
+              memory: 512Mi                 # uploads are held in memory; no CPU limit, so startup can burst
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]

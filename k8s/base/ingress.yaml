@@ -1,0 +1,24 @@
+# Each environment fills in its own address. Traefik sends http to https by itself.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: scoutstuga
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: HOST
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: scoutstuga
+                port:
+                  name: http
+  tls:
+    - secretName: scoutstuga-tls
+      hosts:
+        - HOST
