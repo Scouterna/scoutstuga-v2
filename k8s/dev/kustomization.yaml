@@ -1,0 +1,35 @@
+# Test environment. Uses its own database and photo storage, never the live ones.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: proj-scoutstuga-dev
+resources:
+  - ../base
+images:
+  - name: ghcr.io/scouterna/scoutstuga-v2
+    newTag: dev                             # the newest build of main
+configMapGenerator:
+  - name: scoutstuga
+    literals:
+      - PUBLIC_URL=https://scoutstuga-dev.app.ws.scouterna.net
+      - SCOUTID_ISSUER=https://dev1.id.scouterna.se/realms/scoutid
+      - SCOUTID_CLIENT_ID=scoutstuga
+      - COSMOS_ENDPOINT=https://scoutstuga-dev.documents.azure.com:443/
+      - STORAGE_ACCOUNT=scoutstugadev
+patches:
+  - target:
+      kind: Ingress
+      name: scoutstuga
+    patch: |-
+      - op: replace
+        path: /spec/rules/0/host
+        value: scoutstuga-dev.app.ws.scouterna.net
+      - op: replace
+        path: /spec/tls/0/hosts/0
+        value: scoutstuga-dev.app.ws.scouterna.net
+  - target:
+      kind: Deployment
+      name: scoutstuga
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Always
