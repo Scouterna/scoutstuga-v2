@@ -1,6 +1,6 @@
 # Scoutstuga.se
 
-Scouternas samlingspunkt för utfärdsstugor, scoutlokaler och lägerplatser som går att hyra.
+Scouternas samlingspunkt för hajkstugor, scoutlokaler och lägerplatser som går att hyra.
 
 - `src/`: webbplatsen (React).
 - `server/`: servern (Node). Den levererar webbplatsen och ett API, förvarar alla nycklar, sköter inloggningen med ScoutID och avgör vem som får ändra vad.
