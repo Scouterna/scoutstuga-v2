@@ -1,4 +1,5 @@
 import { createTheme, alpha } from "@mui/material/styles";
+import { bodyFont, brand, cutShape, headingFont } from "./brand";
 
 let theme = createTheme({
   breakpoints: {
@@ -12,29 +13,39 @@ let theme = createTheme({
   },
   palette: {
     primary: {
-      main: "#003660",
+      main: brand.scoutbla,
+      dark: brand.scoutblaHover,
     },
     secondary: {
-      main: "#D14800",
+      main: brand.gul,
+      dark: brand.gulLight,
+      contrastText: brand.scoutbla,
     },
     error: {
-      main: "#DA005E",
+      main: brand.red,
     },
     info: {
-      main: "#CCD7DF",
+      main: brand.himmelLight,
     },
     text: {
-      primary: "#444547",
+      primary: brand.scoutbla,
+      secondary: brand.neutral700,
+    },
+    background: {
+      default: brand.dis,
+      paper: brand.sno,
     },
     contrastThreshold: 4.5,
   },
+  typography: {
+    fontFamily: bodyFont,
+  },
 });
 
-theme.typography.fontFamily = ["TeeFranklin", "Roboto"].join(",");
-
 theme.typography.h1 = {
-  fontFamily: ["TeeFranklin", "Roboto"].join(","),
-  fontWeight: 400,
+  fontFamily: headingFont,
+  fontWeight: 600,
+  lineHeight: 1.1,
   fontSize: "2.1875rem",
   [theme.breakpoints.up("sm")]: {
     fontSize: "2.5rem",
@@ -52,7 +63,9 @@ theme.typography.h1 = {
 };
 
 theme.typography.h2 = {
-  fontWeight: 400,
+  fontFamily: headingFont,
+  fontWeight: 600,
+  lineHeight: 1.15,
   fontSize: "1.5625rem",
   marginBottom: "1.75rem",
   color: theme.palette.text.primary,
@@ -71,7 +84,9 @@ theme.typography.h2 = {
 };
 
 theme.typography.h3 = {
-  fontWeight: 400,
+  fontFamily: headingFont,
+  fontWeight: 600,
+  lineHeight: 1.3,
   fontSize: "1.25rem",
   marginBottom: "0.25rem",
   [theme.breakpoints.up("sm")]: {
@@ -86,25 +101,21 @@ theme.typography.h3 = {
   },
 };
 
-theme.typography.h4 = { fontSize: "1.125rem", marginBottom: "0.5rem", fontWeight: 500 };
+theme.typography.h4 = { fontFamily: bodyFont, fontSize: "1.125rem", marginBottom: "0.5rem", fontWeight: 700 };
 
 theme.typography.subtitle2 = {
+  fontFamily: bodyFont,
   fontSize: "0.9375rem",
   color: theme.palette.text.primary,
   fontWeight: 700,
 };
 
 theme.components = {
-  MuiTypography: {
-    defaultProps: {
-      fontFamily: ["TeeFranklin", "Roboto"].join(","),
-    },
-  },
   MuiLink: {
     styleOverrides: {
       root: {
         "&:hover": {
-          color: theme.palette.primary,
+          color: brand.hav,
         },
       },
     },
@@ -141,15 +152,15 @@ theme.components = {
     styleOverrides: {
       root: {
         marginTop: "1.3rem",
-        background: "#F2F2EE",
+        background: brand.sno,
         minHeight: "3.125rem",
-        borderRadius: "10px",
+        borderRadius: "4px",
         [theme.breakpoints.up("xl")]: {
           minHeight: "3.75rem",
         },
         "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-          borderColor: "#444547",
-          borderWidth: "1px",
+          borderColor: brand.hav,
+          borderWidth: "2px",
         },
         "&.Mui-error": {
           backgroundColor: alpha(theme.palette.error.main, 0.1),
@@ -166,7 +177,7 @@ theme.components = {
         },
       },
       notchedOutline: {
-        borderColor: "#e6e6dd",
+        borderColor: brand.neutral500,
         transition: "all 0.3s ease",
       },
     },
@@ -176,15 +187,23 @@ theme.components = {
       root: {
         height: "3.125rem",
         padding: "0 16px",
-        borderRadius: "10px",
-        fontWeight: 700,
-        letterSpacing: "1px",
+        borderRadius: "4px",
+        fontWeight: 500,
+        fontSize: "1rem",
+        textTransform: "none",
+        "&.Mui-focusVisible": {
+          outline: `2px solid ${brand.hav}`,
+          outlineOffset: "2px",
+          clipPath: "none",   // or it would cut off the outline
+        },
         lineHeight: 1.4,
         [theme.breakpoints.up("xl")]: {
           height: "3.75rem",
         },
       },
       contained: {
+        borderRadius: 0,
+        clipPath: cutShape,
         "&.Mui-disabled": {
           backgroundColor: theme.palette.primary.main,
           opacity: 0.4,
@@ -196,18 +215,18 @@ theme.components = {
         height: "2.5rem",
       },
       outlinedPrimary: {
-        backgroundColor: "#CCD7DF",
+        backgroundColor: "transparent",
         color: theme.palette.primary.main,
-        border: "none",
+        border: `1px solid ${brand.scoutbla}`,
         "&:hover": {
-          backgroundColor: "#E4EBF0",
-          border: "none",
+          backgroundColor: brand.himmelLight,
+          border: `1px solid ${brand.scoutbla}`,
         },
         "&.Mui-disabled": {
-          backgroundColor: "#CCD7DF",
+          backgroundColor: "transparent",
           color: theme.palette.primary.main,
           opacity: 0.4,
-          border: "none",
+          border: `1px solid ${brand.scoutbla}`,
         },
       },
       outlinedSizeSmall: {
@@ -216,17 +235,39 @@ theme.components = {
       },
       textPrimary: {
         height: "auto",
+        color: brand.hav,
         textDecoration: "underline",
         "&:hover": {
           backgroundColor: "transparent",
-          color: theme.palette.primary,
+          color: brand.scoutbla,
           textDecoration: "underline",
         },
       },
       containedPrimary: {
         "&:hover": {
-          backgroundColor: theme.palette.primary,
+          backgroundColor: brand.scoutblaHover,
         },
+      },
+    },
+  },
+  MuiCard: {
+    styleOverrides: {
+      root: {
+        borderRadius: "8px",
+      },
+    },
+  },
+  MuiDialog: {
+    styleOverrides: {
+      paper: {
+        borderRadius: "12px",
+      },
+    },
+  },
+  MuiChip: {
+    styleOverrides: {
+      root: {
+        fontWeight: 500,
       },
     },
   },
@@ -283,11 +324,15 @@ theme.components = {
       root: {
         width: "3rem",
         height: "3rem",
-        color: theme.palette.info.main,
+        color: brand.himmel,
         zIndex: 1,
         [theme.breakpoints.down("xs")]: {
           width: "2rem",
           height: "2rem",
+        },
+        // The number is white on the steps that are done or open, and dark on the light ones
+        "&:not(.Mui-active):not(.Mui-completed) .MuiStepIcon-text": {
+          fill: brand.scoutbla,
         },
       },
     },
@@ -304,7 +349,7 @@ theme.components = {
         },
       },
       line: {
-        borderColor: theme.palette.info.main,
+        borderColor: brand.himmel,
         borderTopWidth: 4,
       },
     },
@@ -337,12 +382,13 @@ theme.components = {
     styleOverrides: {
       root: {
         fontSize: "1rem",
-        fontWeight: "bold",
-        background: "#e6e6dd",
+        fontWeight: 500,
+        textTransform: "none",
+        background: brand.neutral200,
         width: "50%",
         maxWidth: "100%",
         "&.Mui-selected": {
-          backgroundColor: "#ffffff",
+          backgroundColor: brand.himmel,
           color: theme.palette.primary.main,
         },
         [theme.breakpoints.up("xl")]: {

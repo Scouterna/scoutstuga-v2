@@ -26,7 +26,7 @@ const useStyles = makeStyles({
       color: "#FFFFFF",
       fontSize: "1rem",
       textTransform: "capitalize",
-      fontFamily: '"Roboto", "Helvetica", "Arial", sans-serif',
+      fontFamily: "inherit",
       position: "absolute",
       top: "50%",
       left: "50%",
@@ -83,12 +83,12 @@ const useStyles = makeStyles({
     },
   },
   tooltip: {
-    backgroundColor: "#FFAE42",
-    color: "#FFFFFF",
+    backgroundColor: "#F9C04E",
+    color: "#003946",
     fontSize: "1rem",
   },
   arrow: {
-    color: "#FFAE42",
+    color: "#F9C04E",
   },
 });
 
@@ -169,13 +169,13 @@ const ImageSelector = (props: Props) => {
   const addImageSelector = props.multiple ? (
     <Button
       variant="outlined"
-      color={props.error ? "secondary" : "primary"}
+      color={props.error ? "error" : "primary"}
       className={`${classes.addButtonSmall} ${classes.addButtonBase}`}
       onClick={onClick}
     >
-      <AddAPhotoIcon fontSize="large" color={props.error ? "secondary" : "primary"} />
+      <AddAPhotoIcon fontSize="large" color={props.error ? "error" : "primary"} />
       {invalidImage || props.error ? (
-        <Typography color="secondary" variant="overline">
+        <Typography color="error" variant="overline">
           {invalidImage ? t("invalid_file") : t("required_image")}
         </Typography>
       ) : null}
@@ -183,13 +183,13 @@ const ImageSelector = (props: Props) => {
   ) : (
     <Button
       variant="outlined"
-      color={props.error ? "secondary" : "primary"}
+      color={props.error ? "error" : "primary"}
       className={`${classes.addButtonLarge} ${classes.addButtonBase}`}
       onClick={onClick}
     >
-      <AddAPhotoIcon fontSize="large" color={props.error ? "secondary" : "primary"} />
+      <AddAPhotoIcon fontSize="large" color={props.error ? "error" : "primary"} />
       {invalidImage || props.error ? (
-        <Typography color="secondary" variant="overline">
+        <Typography color="error" variant="overline">
           {invalidImage ? t("invalid_file") : t("required_image")}
         </Typography>
       ) : null}

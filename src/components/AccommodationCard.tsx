@@ -43,7 +43,6 @@ const useStyles = makeStyles((theme: Theme) => ({
   listingState: {
     height: 50,
     padding: "0 1rem",
-    color: "#ffffff",
     position: "absolute",
     top: "1rem",
     left: "1rem",
@@ -92,6 +91,7 @@ const AccommodationCard = (props: Props) => {
             className={classes.listingState}
             style={{
               backgroundColor: props.accommodation.deactivated ? theme.palette.error.main : theme.palette.secondary.main,
+              color: props.accommodation.deactivated ? theme.palette.error.contrastText : theme.palette.secondary.contrastText,
             }}
             elevation={15}
           >

@@ -182,7 +182,7 @@ const LoadedMap = (props: Props & { mapsApiKey: string }) => {
               <Typography variant="h3">{obj.name}</Typography>
               <Button
                 variant="contained"
-                color="secondary"
+                color="primary"
                 onClick={() => {
                   if (props.onLabelClick !== undefined) {
                     props.onLabelClick(obj.id, obj.name);

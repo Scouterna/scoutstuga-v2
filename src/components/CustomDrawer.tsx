@@ -370,7 +370,7 @@ const CustomDrawer = (props: Props) => {
             </Button>
           </Grid>
           <Grid item xs={12} sm={6}>
-            <Button variant="contained" color="secondary" onClick={onClear} disableElevation fullWidth>
+            <Button variant="outlined" color="primary" onClick={onClear} disableElevation fullWidth>
               {t("clear_filters")}
             </Button>
           </Grid>

@@ -73,7 +73,7 @@ const useStyles = makeStyles((theme: Theme) => ({
     marginTop: 20,
   },
   tabPanel: {
-    background: "#f2f2ee",
+    background: theme.palette.background.default,
     position: "relative",
   },
   cardsContainer: {
@@ -167,7 +167,7 @@ const HomeScreen = () => {
           <p className={`p-ingress ${classes.heroText}`}>{t("welcome_text_ingress")}</p>
           <p className={classes.heroText}>{t("welcome_text_body")}</p>
         </Container>
-        <Wave color="#ffffff" position="bottom" />
+        <Wave color="#F2EEE6" position="bottom" />
       </Box>
       <Container maxWidth="xl" className={classes.searchContainer}>
         <Typography variant="h2">{t("findAcc")}</Typography>

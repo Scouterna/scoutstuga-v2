@@ -19,7 +19,7 @@ const NoUserFallback = () => {
 
   return (
     <Grid container alignItems="center" direction="column" justifyContent="center" style={{ height: height - 50 }}>
-      <Button variant="contained" color="secondary" onClick={onLogin}>
+      <Button variant="contained" color="primary" onClick={onLogin}>
         {t("login")}
       </Button>
     </Grid>

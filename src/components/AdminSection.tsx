@@ -25,6 +25,7 @@ import Accommodation from "../models/Accommodation";
 import { adminState } from "../store/admin_state";
 import { getAdminAccommodations } from "../utils/api";
 import { typedKeys } from "../utils/functions";
+import { brand } from "../theme/brand";
 
 interface Props {
   onClickListing: (id: string, name: string) => void;
@@ -101,11 +102,11 @@ const AdminSection = (props: Props) => {
   };
 
   const getRowColor = (listing: Accommodation): string => {
-    if (listing.edited) return "yellow";
-    if (!listing.approved && !listing.edited) return "green";
-    if (listing.deactivated) return "red";
+    if (listing.edited) return brand.gulLight;
+    if (!listing.approved && !listing.edited) return brand.greenLight;
+    if (listing.deactivated) return brand.redLight;
 
-    return "white";
+    return brand.sno;
   };
 
   const onChangePage = (event: React.MouseEvent<HTMLButtonElement, MouseEvent> | null, page: number) => {

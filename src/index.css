@@ -1,14 +1,13 @@
-@import url("//hello.myfonts.net/count/3cbd4e");
-
-@font-face {
-  font-family: 'TeeFranklin';
-  font-style: medium;
-  font-weight: 500;
-  font-display: swap;
-  src: url('./fonts/TeeFranklin-Medium/font.woff2') format('woff2');
-}
-
-body{
+body {
+  background: #f2eee6;
+  color: #003946;
+  font-family: "Inter", system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
 }

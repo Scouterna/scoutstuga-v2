@@ -119,7 +119,7 @@ const FloatingButton = (props: Props) => {
         ...options,
         <SpeedDialAction
           key="approve"
-          icon={<CheckIcon style={{ color: "green" }} />}
+          icon={<CheckIcon style={{ color: "#227649" }} />}
           tooltipTitle={t("approve_listing")}
           onClick={() => handleClose("approve")}
         />,

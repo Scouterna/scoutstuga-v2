@@ -92,4 +92,4 @@ Hur sidan körs på klustret och hur en ny version släpps står i [k8s/README.m
 
 ## Licens
 
-Koden har [MIT-licens](LICENSE). Typsnittet TeeFranklin och Scouternas logotyper och symboler ingår inte i licensen.
+Koden har [MIT-licens](LICENSE). Scouternas logotyper och symboler ingår inte i licensen. Typsnitten Season Mix och Inter hämtas från Scouternas CDN och finns inte i repot.
