@@ -7,7 +7,7 @@ import { makeStyles } from "@mui/styles";
 
 // Components
 import Header from "../components/Header";
-import Wave from "../components/Wave";
+import Hills from "../components/Hills";
 import CustomDrawer from "../components/CustomDrawer";
 import MapComponent from "../components/MapComponent";
 import TabPanel from "../components/TabPanel";
@@ -167,7 +167,7 @@ const HomeScreen = () => {
           <p className={`p-ingress ${classes.heroText}`}>{t("welcome_text_ingress")}</p>
           <p className={classes.heroText}>{t("welcome_text_body")}</p>
         </Container>
-        <Wave color="#F2EEE6" position="bottom" />
+        <Hills color="#F2EEE6" />
       </Box>
       <Container maxWidth="xl" className={classes.searchContainer}>
         <Typography variant="h2">{t("findAcc")}</Typography>

@@ -34,14 +34,15 @@ const useStyles = makeStyles((theme: Theme) => ({
     },
   },
   product: {
-    marginLeft: 8,
+    // The logo needs free space around it, as tall as the S in its text
+    marginLeft: 12,
     paddingLeft: 8,
     borderLeft: `1px solid ${brand.hav}`,
     fontSize: "1rem",
     fontWeight: 500,
     lineHeight: 1.4,
     [theme.breakpoints.up("md")]: {
-      marginLeft: 12,
+      marginLeft: 16,
       paddingLeft: 12,
       fontSize: "1.125rem",
     },
