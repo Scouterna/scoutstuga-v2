@@ -1,0 +1,49 @@
+# Tests every change. On main it also publishes the container image, but it never deploys.
+# Which version is live is decided in k8s/prod/kustomization.yaml.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/scouterna/scoutstuga-v2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+        working-directory: server
+      - run: npm run typecheck
+        working-directory: server
+      - run: npm test
+        working-directory: server
+      - name: Check the Kubernetes files
+        run: kubectl kustomize k8s/dev > /dev/null && kubectl kustomize k8s/prod > /dev/null
+      - name: Build the image
+        run: docker build --tag "$IMAGE:sha-${GITHUB_SHA::7}" --tag "$IMAGE:dev" .
+      - name: See that the image starts
+        run: |
+          docker run --detach --name site --read-only --user 1000 --publish 8080:8080 \
+            --env PUBLIC_URL=http://localhost:8080 --env SESSION_SECRET=only-for-this-check-only-for-this-check \
+            --env SCOUTID_CLIENT_SECRET=x --env COSMOS_ENDPOINT=https://localhost/ --env COSMOS_KEY=eA== \
+            --env STORAGE_ACCOUNT=x --env STORAGE_KEY=eA== "$IMAGE:dev"
+          for i in $(seq 10); do curl --silent --fail http://localhost:8080/healthz && break; sleep 1; done
+          curl --silent --fail http://localhost:8080/ | grep --quiet '<title>Scoutstuga</title>' || { docker logs site; exit 1; }
+      - name: Publish the image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          echo "${{ github.token }}" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker push "$IMAGE:sha-${GITHUB_SHA::7}"
+          docker push "$IMAGE:dev"
