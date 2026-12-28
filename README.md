@@ -89,3 +89,7 @@ Serverns tester körs med `npm test`.
 Listan med anläggningar mellanlagras i 30 sekunder. Om flera instanser körs kan det därför ta så lång tid innan en ändring syns överallt.
 
 Hur sidan körs på klustret och hur en ny version släpps står i [k8s/README.md](k8s/README.md).
+
+## Licens
+
+Koden har [MIT-licens](LICENSE). Typsnittet TeeFranklin och Scouternas logotyper och symboler ingår inte i licensen.
