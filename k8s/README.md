@@ -1,0 +1,50 @@
+# Scoutstuga på webservices-v2
+
+Sidan körs på Scouternas gemensamma Kubernetes-kluster, [webservices-v2](https://github.com/Scouterna/azure-webservices). ArgoCD läser in det som finns i den här mappen på `main`.
+
+| | Test | Skarp |
+|---|---|---|
+| Mapp | [dev/](dev/) | [prod/](prod/) |
+| Namespace | `proj-scoutstuga-dev` | `proj-scoutstuga-prod` |
+| Adress | https://scoutstuga-dev.app.ws.scouterna.net | https://scoutstuga.se |
+| Inloggning | ScoutID Dev1 | ScoutID produktion |
+| Data | Egen databas och egen lagring för foton | De skarpa |
+| Version | Senaste bygget av `main` | Taggen i `prod/kustomization.yaml` |
+
+Infrastrukturgruppen ansvarar för namespaces, behörigheter och kopplingen till ArgoCD. De ställs in i `k8s/projects/proj-scoutstuga/` i azure-webservices.
+
+## Släppa en ny version
+
+Varje commit till `main` byggs som `ghcr.io/scouterna/scoutstuga-v2:sha-<commit>`, och även som `:dev`.
+
+- **Test:** starta om för att få det senaste bygget: `kubectl rollout restart deployment/scoutstuga -n proj-scoutstuga-dev`
+- **Skarp:** ändra `newTag` i `prod/kustomization.yaml` till den version du har testat, och gör en commit. Vill du backa sätter du tillbaka den förra.
+
+## Hemligheter
+
+Varje miljö behöver en Secret som heter `scoutstuga` med de här värdena:
+
+| Nyckel | Var den finns |
+|---|---|
+| `COSMOS_KEY` | Azure: databaskontot → Keys → Primary key (read-write) |
+| `STORAGE_KEY` | Azure: lagringskontot → Access keys |
+| `SCOUTID_CLIENT_SECRET` | Keycloak: Clients → scoutstuga → Credentials |
+| `SESSION_SECRET` | Skapa en egen: `openssl rand -hex 32` |
+| `MAPS_API_KEY` | Google Cloud. Begränsa den till miljöns adress |
+
+Spara den krypterad i repot, som en SealedSecret, så att den finns kvar om klustret byggs om. Lägg värdena i en fil som heter `secret.env`, med en `NYCKEL=värde` per rad, **utanför repot**. Med åtkomst till klustret kör du sedan:
+
+```
+kubectl create secret generic scoutstuga -n proj-scoutstuga-dev --from-env-file=secret.env --dry-run=client -o yaml \
+  | kubeseal --controller-namespace sealed-secrets --format yaml > k8s/dev/sealedsecret.yaml
+```
+
+Lägg till `sealedsecret.yaml` under `resources` i miljöns `kustomization.yaml`, gör en commit med båda och ta bort `secret.env`. En krypterad hemlighet fungerar bara i det namespace den skapades för, så gör samma sak igen för `proj-scoutstuga-prod`.
+
+Starta om appen när du har ändrat en hemlighet: `kubectl rollout restart deployment/scoutstuga -n <namespace>`
+
+## Kontrollera en ändring
+
+```
+kubectl kustomize k8s/dev
+```
