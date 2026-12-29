@@ -2,7 +2,7 @@ import { Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogC
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useRecoilState, useSetRecoilState } from "recoil";
-import { hardReset } from "../../store/hard_reset";
+import { listingsVersion } from "../../store/listings_version";
 import { modalsState } from "../../store/modals_state";
 import { setDeactivated } from "../../utils/api";
 
@@ -11,7 +11,7 @@ const ToggleActivationModal = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [t] = useTranslation("common");
-  const setHardReset = useSetRecoilState(hardReset);
+  const setVersion = useSetRecoilState(listingsVersion);
 
   const handleClose = () => {
     setModals({
@@ -26,7 +26,7 @@ const ToggleActivationModal = () => {
       setDeactivated(modals.toggleActivationModal.id, !modals.toggleActivationModal.deactivated).then((res) => {
         setLoading(false);
         if (res) {
-          setHardReset(true);
+          setVersion((version) => version + 1);
           handleClose();
         } else {
           setError(true);

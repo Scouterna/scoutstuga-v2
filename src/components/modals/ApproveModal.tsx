@@ -2,7 +2,7 @@ import { Button, CircularProgress, Dialog, DialogActions, DialogContent, DialogC
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useRecoilState, useSetRecoilState } from "recoil";
-import { hardReset } from "../../store/hard_reset";
+import { listingsVersion } from "../../store/listings_version";
 import { modalsState } from "../../store/modals_state";
 import { approveAccommodation } from "../../utils/api";
 
@@ -10,7 +10,7 @@ const ApproveModal = () => {
   const [modals, setModals] = useRecoilState(modalsState);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
-  const setHardReset = useSetRecoilState(hardReset);
+  const setVersion = useSetRecoilState(listingsVersion);
   const [t] = useTranslation("common");
 
   const handleClose = () => {
@@ -26,7 +26,7 @@ const ApproveModal = () => {
       approveAccommodation(modals.approveModal.id).then((res) => {
         setLoading(false);
         if (res) {
-          setHardReset(true);
+          setVersion((version) => version + 1);
           handleClose();
         } else {
           setError(true);

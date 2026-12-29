@@ -40,6 +40,8 @@ const StepOne = (props: Props) => {
   const [touched, setTouched] = useState({
     title: props.allTouched,
     description: props.allTouched,
+    type: props.allTouched,
+    region: props.allTouched,
     map: props.allTouched,
     price: props.allTouched,
     surroundings: props.allTouched,
@@ -52,6 +54,8 @@ const StepOne = (props: Props) => {
     setTouched({
       title: props.allTouched,
       description: props.allTouched,
+      type: props.allTouched,
+      region: props.allTouched,
       map: props.allTouched,
       price: props.allTouched,
       surroundings: props.allTouched,
@@ -68,6 +72,8 @@ const StepOne = (props: Props) => {
   }, [props.allTouched]);
 
   const checkValidity = (key: string, value: any) => {
+    if ((key === "type" ? value : listingState.type) === "") return false;
+    if ((key === "region" ? value : listingState.region) === "") return false;
     if (listingState.title.trim().length === 0 || key === "title") {
       if (key === "title") {
         if (value.trim().length === 0) {
@@ -181,60 +187,53 @@ const StepOne = (props: Props) => {
     );
   };
 
-  const onSelectionChange = (event: React.ChangeEvent<{ value: unknown; name?: string }>, name: string) => {
-    if (name === "type") {
-      setListingState({
-        ...listingState,
-        location: { ...listingState.location },
-        type: event.target.value as AccommodationType,
-      });
-    } else if (name === "region") {
-      setListingState({
-        ...listingState,
-        location: { ...listingState.location },
-        region: event.target.value as Region,
-      });
-    }
+  const onSelectionChange = (event: React.ChangeEvent<{ value: unknown }>, name: "type" | "region") => {
+    setListingState({
+      ...listingState,
+      location: { ...listingState.location },
+      [name]: event.target.value,
+      activeStepValid: checkValidity(name, event.target.value),
+    });
   };
 
-  const accommodationTypeSelection = (
-    <TextField
-      className={classes.textField}
-      label={t("type_of_accommodation")}
-      name="type"
-      value={listingState.type}
-      onChange={(e) => onSelectionChange(e, "type")}
-      helperText=" "
-      select
-    >
-      {$enum(AccommodationType).map((key) => {
-        return (
-          <MenuItem key={key} value={key}>
-            {t(accommodationTypeToString(key))}
-          </MenuItem>
-        );
-      })}
-    </TextField>
+  const selection = (name: "type" | "region", title: string, options: JSX.Element[]) => {
+    const missing = listingState[name] === "" && touched[name];
+    return (
+      <TextField
+        className={classes.textField}
+        label={title}
+        name={name}
+        value={listingState[name]}
+        onChange={(e) => onSelectionChange(e, name)}
+        onBlur={() => setTouched({ ...touched, [name]: true })}
+        error={missing}
+        helperText={missing ? `${title} ${t("is_required")}` : " "}
+        required
+        select
+      >
+        {options}
+      </TextField>
+    );
+  };
+
+  const accommodationTypeSelection = selection(
+    "type",
+    t("type_of_accommodation"),
+    $enum(AccommodationType).map((key) => (
+      <MenuItem key={key} value={key}>
+        {t(accommodationTypeToString(key))}
+      </MenuItem>
+    ))
   );
 
-  const regionSelection = (
-    <TextField
-      className={classes.textField}
-      label={t("region")}
-      name="region"
-      value={listingState.region}
-      onChange={(e) => onSelectionChange(e, "region")}
-      helperText=" "
-      select
-    >
-      {$enum(Region).map((key) => {
-        return (
-          <MenuItem key={key} value={key}>
-            {t(regionToString(key))}
-          </MenuItem>
-        );
-      })}
-    </TextField>
+  const regionSelection = selection(
+    "region",
+    t("region"),
+    $enum(Region).map((key) => (
+      <MenuItem key={key} value={key}>
+        {t(regionToString(key))}
+      </MenuItem>
+    ))
   );
 
   return (

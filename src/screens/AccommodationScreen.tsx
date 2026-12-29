@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useState } from "react";
+import React, { Fragment, useEffect, useState, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
@@ -40,7 +40,7 @@ import { mapData } from "../store/map_data";
 import { newListingState } from "../store/new_listing_state";
 import { loadedAccommodations } from "../store/loaded_accommodations";
 import { modalsState } from "../store/modals_state";
-import { hardReset } from "../store/hard_reset";
+import { listingsVersion } from "../store/listings_version";
 
 // Utils
 import { getAccommodation } from "../utils/api";
@@ -130,7 +130,8 @@ const AccommodationScreen = (props: Props) => {
   const mapAccommodations = useRecoilValue(mapData);
   const homeAccommodations = useRecoilValue(loadedAccommodations);
   const [modals, setModals] = useRecoilState(modalsState);
-  const reset = useRecoilValue(hardReset);
+  const version = useRecoilValue(listingsVersion);
+  const shownVersion = useRef(version);
   const [t] = useTranslation("common");
   const theme = useTheme();
   const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
@@ -139,37 +140,30 @@ const AccommodationScreen = (props: Props) => {
   const [photoList, setPhotoList] = useState<string[]>([]);
   const params = useParams() as { id: string; name: string };
 
+  const show = (listing: Accommodation) => {
+    setAccommodation(listing);
+    setPhotoList([listing.mainPhoto, ...listing.photos]);
+    setLoading(false);
+  };
+
   useEffect(() => {
-    if (reset) {
-      setAccommodation(null);
+    const changed = version !== shownVersion.current;
+    shownVersion.current = version;
+    if (accommodation && !changed) return; // the preview
+
+    const loaded = changed
+      ? null
+      : findAccommodation(params.id, [...mapAccommodations.readyAccommodations, ...homeAccommodations.accommodations]);
+    if (loaded) {
+      show(loaded);
       return;
     }
 
-    if (!accommodation) {
-      let tempAccommodation = findAccommodation(params.id, [
-        ...mapAccommodations.readyAccommodations,
-        ...homeAccommodations.accommodations,
-      ]);
-      if (!tempAccommodation) {
-        setLoading(true);
-
-        getAccommodation(params.id).then((result) => {
-          if (!result) {
-            goBack();
-          } else {
-            setAccommodation(result);
-            setPhotoList([result.mainPhoto, ...result.photos]);
-            setLoading(false);
-          }
-        });
-      } else {
-        setAccommodation(tempAccommodation);
-        const photos = [tempAccommodation.mainPhoto, ...tempAccommodation.photos];
-        setPhotoList(photos);
-      }
-    }
+    // After a change, the page stays as it is until the new version is here.
+    if (!changed) setLoading(true);
+    getAccommodation(params.id).then((listing) => (listing ? show(listing) : goBack()));
     // eslint-disable-next-line
-  }, [reset]);
+  }, [version]);
 
   const onImageClick = (index: number) => {
     if (!props.preview) {
@@ -227,7 +221,9 @@ const AccommodationScreen = (props: Props) => {
   };
 
   const goBack = () => {
-    navigate(-1);
+    // Someone who came straight here has nothing on this site to go back to.
+    if (window.history.state?.idx > 0) navigate(-1);
+    else navigate("/");
   };
 
   const onProfileClick = () => {

@@ -106,7 +106,7 @@ const CoownersModal = () => {
             <FormControl className={classes.inputWithButton} error={error}>
               <InputLabel>{t("add_co_owners")}</InputLabel>
               <Input style={{ marginBottom: 10 }} type="string" name="more" value={newOwner} onChange={onInputChange} />
-              {error ? <FormHelperText>{"No user found"}</FormHelperText> : null}
+              {error ? <FormHelperText>{t("no_user_found")}</FormHelperText> : null}
             </FormControl>
             <Grid container direction="row" justifyContent="flex-end" style={{ marginBottom: 40 }}>
               <Button color="primary" variant="contained" onClick={onOwnerAdd}>

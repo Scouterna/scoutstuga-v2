@@ -3,15 +3,15 @@ import { Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions, B
 import { useRecoilState, useSetRecoilState } from "recoil";
 import { modalsState } from "../../store/modals_state";
 import { useTranslation } from "react-i18next";
-import { hardReset } from "../../store/hard_reset";
+import { listingsVersion } from "../../store/listings_version";
 
 const NewOrEditListingModal = () => {
   const [modals, setModals] = useRecoilState(modalsState);
   const [t] = useTranslation("common");
-  const setHardReset = useSetRecoilState(hardReset);
+  const setVersion = useSetRecoilState(listingsVersion);
 
   const handleClose = () => {
-    setHardReset(true);
+    setVersion((version) => version + 1);
     setModals({
       ...modals,
       newOrEditListingModal: "",
