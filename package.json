@@ -19,7 +19,7 @@
     "@types/react-image-gallery": "^1.2.0",
     "@types/react-router-dom": "^5.3.3",
     "fontsource-roboto": "^3.0.3",
-    "i18next": "^22.4.14",
+    "i18next": "^27.2.17",
     "i18next-browser-languagedetector": "^7.0.1",
     "linkify-react": "^4.1.1",
     "linkifyjs": "^4.1.1",
