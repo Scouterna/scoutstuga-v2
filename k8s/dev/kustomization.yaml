@@ -4,6 +4,7 @@ kind: Kustomization
 namespace: proj-scoutstuga-dev
 resources:
   - ../base
+  - sealedsecret.yaml
 images:
   - name: ghcr.io/scouterna/scoutstuga-v2
     newTag: dev                             # the newest build of main
