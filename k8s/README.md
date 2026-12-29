@@ -24,6 +24,8 @@ Vill du backa sätter du tillbaka den förra versionen. Vänta tills kontrollern
 
 ## Hemligheter
 
+Sidan läser sina hemligheter när den startar. Har du ändrat någon behöver du därför byta `newTag` också, i en egen commit några minuter senare, så att den startar om.
+
 Varje miljö behöver en Secret som heter `scoutstuga` med de här värdena:
 
 | Nyckel | Var den finns |
