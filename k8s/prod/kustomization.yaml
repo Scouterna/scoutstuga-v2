@@ -4,7 +4,7 @@ kind: Kustomization
 namespace: proj-scoutstuga-prod
 resources:
   - ../base
-  - old-address.yaml
+  - other-addresses.yaml
   - sealedsecret.yaml
 images:
   - name: ghcr.io/scouterna/scoutstuga-v2
