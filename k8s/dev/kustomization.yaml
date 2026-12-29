@@ -20,6 +20,7 @@ configMapGenerator:
       - SCOUTID_CLIENT_ID=scoutstuga
       - COSMOS_ENDPOINT=https://scoutstuga-dev.documents.azure.com:443/
       - STORAGE_ACCOUNT=scoutstugadev
+      - HIDE_FROM_SEARCH_ENGINES=true
 patches:
   - target:
       kind: Ingress
