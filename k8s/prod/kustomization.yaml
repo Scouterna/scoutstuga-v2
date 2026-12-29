@@ -8,6 +8,10 @@ resources:
 images:
   - name: ghcr.io/scouterna/scoutstuga-v2
     newTag: sha-0000000                     # not released yet
+generatorOptions:
+  # A changed setting makes a new ConfigMap and leaves the old one. Without this, ArgoCD reports the old one as OutOfSync.
+  annotations:
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
 configMapGenerator:
   - name: scoutstuga
     literals:
