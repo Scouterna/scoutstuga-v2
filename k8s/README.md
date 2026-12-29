@@ -17,8 +17,10 @@ Infrastrukturgruppen ansvarar för namespaces, behörigheter och kopplingen till
 
 Varje commit till `main` byggs som `ghcr.io/scouterna/scoutstuga-v2:sha-<commit>`, och även som `:dev`.
 
-- **Test:** starta om för att få det senaste bygget: `kubectl rollout restart deployment/scoutstuga -n proj-scoutstuga-dev`
-- **Skarp:** ändra `newTag` i `prod/kustomization.yaml` till den version du har testat, och gör en commit. Vill du backa sätter du tillbaka den förra.
+- **Test:** ändra `newTag` i `dev/kustomization.yaml` till den version du vill prova, och gör en commit. ArgoCD byter version inom några minuter.
+- **Skarp:** gör samma sak i `prod/kustomization.yaml`, med en version som du har testat.
+
+Vill du backa sätter du tillbaka den förra versionen. Vänta tills kontrollerna för commiten är gröna innan du byter, för då finns bygget.
 
 ## Hemligheter
 
