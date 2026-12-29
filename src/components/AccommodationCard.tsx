@@ -97,7 +97,7 @@ const AccommodationCard = (props: Props) => {
           >
             <Grid container style={{ width: "100%", height: "100%" }} alignItems="center" justifyContent="center">
               <Typography variant="body2" style={{ textAlign: "center", fontWeight: "bold" }}>
-                {props.accommodation.deactivated ? "Deactivated" : "Pending approval"}
+                {props.accommodation.deactivated ? t("status_deactivated") : t("status_pending")}
               </Typography>
             </Grid>
           </Card>

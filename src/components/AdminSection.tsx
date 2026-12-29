@@ -94,11 +94,11 @@ const AdminSection = (props: Props) => {
   };
 
   const getListingState = (listing: Accommodation): string => {
-    if (listing.edited) return "Edited";
-    if (!listing.approved && !listing.edited) return "New";
-    if (listing.deactivated) return "Deactivated";
+    if (listing.edited) return t("status_edited");
+    if (!listing.approved && !listing.edited) return t("status_new");
+    if (listing.deactivated) return t("status_deactivated");
 
-    return "Live";
+    return t("status_live");
   };
 
   const getRowColor = (listing: Accommodation): string => {

@@ -251,7 +251,7 @@ const AccommodationScreen = (props: Props) => {
   }
 
   return accommodation ? (
-    accommodation.deactivated && !user.isAdmin ? (
+    accommodation.deactivated && !user.isAdmin && !user.listings.includes(accommodation.id) ? (
       <NoUserFallback />
     ) : (
       <Fragment>
