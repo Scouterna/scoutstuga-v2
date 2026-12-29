@@ -146,7 +146,7 @@ export const jarFrom = (response: Response, jar: Record<string, string> = {}): R
 export const cookieHeader = (jar: Record<string, string>) => Object.entries(jar).map(([k, v]) => `${k}=${v}`).join("; ");
 
 /** The real app, with a stand-in for ScoutID, and the database and photos kept in memory. */
-export const start = async (options: { listings?: Listing[]; users?: User[]; adminIds?: string[]; writeLimit?: number } = {}) => {
+export const start = async (options: { listings?: Listing[]; users?: User[]; adminIds?: string[]; writeLimit?: number; hideFromSearchEngines?: boolean } = {}) => {
   const scoutId = await startScoutId();
   const memory = memoryDatabase(options.listings ?? [], options.users ?? []);
   const saved: string[] = [];
@@ -173,6 +173,7 @@ export const start = async (options: { listings?: Listing[]; users?: User[]; adm
     }),
     mapsApiKey: "maps",
     writeLimit: options.writeLimit,
+    hideFromSearchEngines: options.hideFromSearchEngines,
   });
 
   /** Goes through the whole login the way a browser does. Returns the cookies, and where the visitor ended up. */

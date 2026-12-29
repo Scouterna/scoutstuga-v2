@@ -16,6 +16,8 @@ interface Dependencies {
   photos: PhotoStore;
   login: Login;
   mapsApiKey: string;
+  /** For test sites: tells search engines not to list any page. */
+  hideFromSearchEngines?: boolean;
   /** Folder with the built website. */
   site?: string;
   /** Changes allowed per user and 15 minutes. */
@@ -34,7 +36,7 @@ const ADMIN_PAGE_SIZE = 10;
 const MAX_PHOTOS = 30;
 const LISTING_ID = /^[A-Za-z0-9-]{1,64}$/;
 
-export const createApp = ({ database, photos, login, mapsApiKey, site, writeLimit = 200 }: Dependencies) => {
+export const createApp = ({ database, photos, login, mapsApiKey, hideFromSearchEngines, site, writeLimit = 200 }: Dependencies) => {
   const app = express();
   app.disable("x-powered-by");
   app.use(
@@ -53,6 +55,14 @@ export const createApp = ({ database, photos, login, mapsApiKey, site, writeLimi
       hsts: { includeSubDomains: false },
     }),
   );
+
+  if (hideFromSearchEngines) {
+    // A header and not robots.txt, because search engines can still list an address that they aren't allowed to read.
+    app.use((_req, res, next) => {
+      res.set("X-Robots-Tag", "noindex, nofollow");
+      next();
+    });
+  }
 
   const upload = multer({
     storage: multer.memoryStorage(),

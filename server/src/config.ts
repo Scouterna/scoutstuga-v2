@@ -14,6 +14,12 @@ const list = (name: string, fallback: string): string[] =>
     .map((s) => s.trim())
     .filter(Boolean);
 
+const yesOrNo = (name: string): boolean => {
+  const value = optional(name, "false");
+  if (value !== "true" && value !== "false") throw new Error(`Setting ${name} must be true or false`);
+  return value === "true";
+};
+
 const port = (): number => {
   const value = Number(optional("PORT", "8080"));
   if (!Number.isInteger(value) || value < 0 || value > 65535) throw new Error("Setting PORT must be a port number");
@@ -46,6 +52,8 @@ export const loadConfig = () => {
     },
     /** Google Maps keys are visible to visitors by design. Restrict this one to the site's addresses in Google Cloud. */
     mapsApiKey: optional("MAPS_API_KEY", ""),
+    /** For test sites, so that nobody finds made-up listings through a search engine. */
+    hideFromSearchEngines: yesOrNo("HIDE_FROM_SEARCH_ENGINES"),
   };
 };
 

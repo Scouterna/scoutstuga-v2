@@ -55,6 +55,7 @@ ScoutID utelämnar roller i organisationer för den som har väldigt många roll
 | `MAPS_API_KEY` | för kartor | Google Maps. Nyckeln är alltid synlig för besökare, så begränsa den till sidans adresser i Google Cloud |
 | `ADMIN_USER_IDS` | | Fler administratörer: medlemsnummer med kommatecken emellan |
 | `ADMIN_ROLES` | | Roller i ScoutID som gör någon till administratör, skrivna som `<typ>:<id>:<roll>`. Förvalt: `organisation:692:employee_expanded` |
+| `HIDE_FROM_SEARCH_ENGINES` | | `true` på testsidor, så att sökmotorer inte visar dem. Förvalt: `false` |
 | `PORT` | | Förvalt: `8080` |
 
 ## Utveckling

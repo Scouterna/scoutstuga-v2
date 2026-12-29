@@ -247,3 +247,13 @@ test("one user can't make endless changes", async () => {
   assert.equal(await attempt("200"), 403, "others are not affected");
   app.close();
 });
+
+test("only a test site is hidden from search engines", async () => {
+  for (const [hideFromSearchEngines, expected] of [[true, "noindex, nofollow"], [undefined, null]] as const) {
+    const app = await start({ listings: [listing("1")], hideFromSearchEngines });
+    for (const path of ["/", "/api/accommodations", "/nope"]) {
+      assert.equal((await app.call("GET", path)).headers.get("x-robots-tag"), expected, path);
+    }
+    app.close();
+  }
+});

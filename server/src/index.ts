@@ -13,6 +13,7 @@ const app = createApp({
   photos: createPhotoStore(data.storage),
   login: createLogin(config),
   mapsApiKey: config.mapsApiKey,
+  hideFromSearchEngines: config.hideFromSearchEngines,
   site: resolve(import.meta.dirname, "../../build"),
 });
 
