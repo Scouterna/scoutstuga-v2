@@ -5,9 +5,10 @@ namespace: proj-scoutstuga-prod
 resources:
   - ../base
   - old-address.yaml
+  - sealedsecret.yaml
 images:
   - name: ghcr.io/scouterna/scoutstuga-v2
-    newTag: sha-0000000                     # not released yet
+    newTag: sha-bcb13fc                     # the version to go live with, tested 2026-12-29
 generatorOptions:
   # A changed setting makes a new ConfigMap and leaves the old one. Without this, ArgoCD reports the old one as OutOfSync.
   annotations:

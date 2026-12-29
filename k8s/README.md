@@ -9,7 +9,7 @@ Sidan körs på Scouternas gemensamma Kubernetes-kluster, [webservices-v2](https
 | Adress | https://scoutstuga-dev.app.ws.scouterna.net | https://scoutstuga.se |
 | Inloggning | ScoutID Dev1 | ScoutID produktion |
 | Data | Egen databas och egen lagring för foton | De skarpa |
-| Version | Senaste bygget av `main` | Taggen i `prod/kustomization.yaml` |
+| Version | Taggen i `dev/kustomization.yaml` | Taggen i `prod/kustomization.yaml` |
 
 Infrastrukturgruppen ansvarar för namespaces, behörigheter och kopplingen till ArgoCD. De ställs in i `k8s/projects/proj-scoutstuga/` i azure-webservices.
 
