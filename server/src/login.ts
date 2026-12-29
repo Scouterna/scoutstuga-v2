@@ -12,7 +12,8 @@ import { readIdentity, type Identity } from "./identity.ts";
 
 /** How long before someone has to pass by ScoutID again, which is also how old their roles can be. */
 const SESSION_SECONDS = 8 * 60 * 60;
-const LOGIN_SECONDS = 10 * 60;
+/** How long someone can take to log in. Longer than ScoutID's login page itself usually stays valid. */
+const LOGIN_SECONDS = 60 * 60;
 const SCOPE = "openid profile email scoutnet-memberships";
 /** Browsers drop cookies above 4096 bytes. */
 const MAX_COOKIE = 3800;
